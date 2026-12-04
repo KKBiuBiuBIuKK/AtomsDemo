@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atoms Demo — Build with AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Atoms Demo home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Atoms</span>
+        <span class="brand-badge">Demo</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#templates">Templates</a>
+        <a href="#workspace">Workspace</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" id="btn-settings" aria-haspopup="dialog">
+          Settings
+        </button>
+        <button type="button" class="btn-text" disabled>Log in</button>
+        <button type="button" class="btn-primary btn-sm" disabled>Sign up</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="workspace">
+        <div class="agent-row" aria-hidden="true">
+          <span class="agent-dot" style="--c: #5b8cff"></span>
+          <span class="agent-dot" style="--c: #ff7a59"></span>
+          <span class="agent-dot" style="--c: #34d399"></span>
+          <span class="agent-dot" style="--c: #a78bfa"></span>
+          <span class="agent-dot" style="--c: #f472b6"></span>
+          <span class="agent-dot" style="--c: #38bdf8"></span>
+          <span class="agent-dot" style="--c: #fbbf24"></span>
+          <span class="agent-dot" style="--c: #fb7185"></span>
+        </div>
+        <h1>Turn ideas into products that sell</h1>
+        <p class="hero-sub">
+          AI employees to validate ideas, build products, and acquire customers.
+        </p>
+
+        <div class="mode-bar" role="group" aria-label="Generation mode">
+          <button type="button" class="mode-btn is-active" data-mode="mock" id="mode-mock">
+            Mock
+          </button>
+          <button type="button" class="mode-btn" data-mode="llm" id="mode-llm">
+            LLM API
+          </button>
+          <span class="mode-hint" id="mode-hint">Offline demo — no API key needed</span>
+        </div>
+
+        <div class="prompt-shell">
+          <label class="sr-only" for="prompt-input">Describe what you want to build</label>
+          <textarea
+            id="prompt-input"
+            class="prompt-input"
+            rows="4"
+            placeholder="Describe the app or website you want Atoms to build…"
+          ></textarea>
+          <div class="prompt-toolbar">
+            <button type="button" class="icon-btn" id="btn-attach" title="Attach (demo)" aria-label="Attach">
+              +
+            </button>
+            <button type="button" class="btn-primary" id="btn-start">
+              Start <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="status-line" id="status-line" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="chat-section is-hidden" id="timeline-section" aria-label="Generation chat">
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <h2>Conversation</h2>
+            <button type="button" class="btn-ghost btn-sm" id="btn-clear-history">
+              Clear history
+            </button>
+          </div>
+          <ol class="stage-pills" id="stage-pills">
+            <li data-stage="planner">Planner</li>
+            <li data-stage="coding">Coding</li>
+            <li data-stage="validate">校验</li>
+          </ol>
+        </div>
+        <div class="chat-thread" id="chat-thread"></div>
+      </section>
+
+      <section class="templates" id="templates">
+        <div class="section-head">
+          <h2>What can Atoms build?</h2>
+          <p>
+            Official showcase cards — click opens
+            <a href="https://atoms.dev/" target="_blank" rel="noopener noreferrer">atoms.dev</a>
+            and fills the prompt for this demo.
+          </p>
+        </div>
+        <div class="template-grid" id="template-grid"></div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop is-hidden" id="settings-backdrop" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        id="settings-modal"
+      >
+        <header class="modal-header">
+          <h2 id="settings-title">Settings</h2>
+          <button type="button" class="icon-btn" id="btn-close-settings" aria-label="Close">
+            ×
+          </button>
+        </header>
+        <form id="settings-form" class="settings-form">
+          <fieldset>
+            <legend>Generation mode</legend>
+            <label class="radio-row">
+              <input type="radio" name="mode" value="mock" />
+              <span>Mock — local streaming, no API key</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="mode" value="llm" />
+              <span>LLM API — OpenAI-compatible endpoint</span>
+            </label>
+          </fieldset>
+          <fieldset id="llm-fields">
+            <legend>LLM configuration</legend>
+            <label>
+              Base URL
+              <input
+                type="url"
+                name="baseURL"
+                id="cfg-baseURL"
+                placeholder="https://api.openai.com/v1"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              API Key
+              <input
+                type="password"
+                name="apiKey"
+                id="cfg-apiKey"
+                placeholder="sk-…"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Model
+              <input
+                type="text"
+                name="model"
+                id="cfg-model"
+                placeholder="gpt-4o-mini"
+                autocomplete="off"
+              />
+            </label>
+            <p class="field-hint">
+              Stored only in this browser’s localStorage. Works with OpenAI-compatible
+              <code>/v1/chat/completions</code> providers (OpenAI, DeepSeek, SiliconFlow, etc.).
+              Cursor Dashboard API keys are for Cursor SDK/CLI/Agents — they are not a drop-in
+              chat-completions endpoint here.
+            </p>
+          </fieldset>
+          <div class="modal-actions">
+            <button type="button" class="btn-ghost" id="btn-clear-key">Clear key</button>
+            <button type="submit" class="btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js?v=chat-history-1"></script>
+  </body>
+</html>
